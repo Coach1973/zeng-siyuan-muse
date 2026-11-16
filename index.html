@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曾思遠 Giga｜把複雜的東西，做成別人用得起來的產品</title>
+<meta name="description" content="曾思遠（Giga）個人品牌網頁：AI Agent 企業導入顧問、旋宇科技執行長、Giga AI Studio 主持人、學思科技創辦人。">
+<style>
+:root{
+  --navy:#10263F; --navy2:#0B1B2E; --ink:#22303E; --amber:#F2A541; --amber-d:#B97A12;
+  --teal:#0E7C7B; --teal-d:#0A5E5D; --cream:#FFF8EE; --paper:#FFFDF8; --line:#EADFCB;
+  --red:#B3261E; --red-bg:#FDECEA; --muted:#5A6B7A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:22px;line-height:1.75}
+img{display:block;max-width:100%}
+a{color:var(--teal-d)}
+h1,h2,h3{color:var(--navy);line-height:1.35;margin:0 0 14px}
+h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:.02em}
+h3{font-size:clamp(22px,3vw,28px)}
+p{margin:0 0 14px}
+.small{font-size:20px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+.kicker{display:inline-block;font-size:20px;font-weight:700;letter-spacing:.18em;color:var(--amber-d);
+  border:2px solid var(--amber);border-radius:999px;padding:6px 18px;margin-bottom:18px;background:#FFF6E2}
+.lead{font-size:clamp(22px,2.6vw,26px);color:#33475C}
+/* 導覽 */
+nav{position:sticky;top:0;z-index:50;background:rgba(16,38,63,.96);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;gap:8px;min-height:64px}
+nav a.brand{color:#fff;text-decoration:none;font-weight:800;font-size:22px;margin-right:auto;white-space:nowrap}
+nav a.brand b{color:var(--amber)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:#DCE8F2;text-decoration:none;font-size:20px;padding:8px 12px;border-radius:10px;white-space:nowrap}
+nav .links a:hover,nav .links a:focus{background:rgba(255,255,255,.14);color:#fff;outline:none}
+@media(max-width:900px){nav .links{display:none}}
+/* 開場 ⑧ */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#14334F 55%,#0E3A3A 100%);color:#F4EFE6;
+  padding:0;transition:margin .5s ease,border-radius .5s ease,box-shadow .5s ease;overflow:clip}
+.hero-inner{max-width:1180px;margin:0 auto;padding:72px 24px 0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(52px,8vw,92px);line-height:1.12;margin:0 0 8px}
+.hero h1 .en{display:block;font-size:clamp(24px,3.4vw,38px);letter-spacing:.14em;color:var(--amber);margin-top:6px}
+.hero .tagline{font-size:clamp(24px,3.2vw,32px);line-height:1.5;color:#FFE9BE;margin:18px 0 8px}
+.hero .titles{list-style:none;margin:18px 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.hero .titles li{background:rgba(255,255,255,.12);border:1.5px solid rgba(242,165,65,.7);
+  color:#fff;border-radius:999px;padding:8px 18px;font-size:21px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 6px}
+.btn{display:inline-block;text-decoration:none;font-size:22px;font-weight:700;border-radius:14px;padding:14px 28px}
+.btn-amber{background:var(--amber);color:#231600}
+.btn-amber:hover{background:#FFB84D}
+.btn-ghost{border:2px solid #fff;color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.hero .hint{font-size:20px;color:#B9CBD9;margin-top:14px}
+.portrait-card{background:linear-gradient(180deg,#FFF3D6,#FFE3AC);border-radius:26px 26px 0 0;
+  padding:26px 26px 0;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.portrait-card img{width:100%;max-width:420px;margin:0 auto;aspect-ratio:696/900;object-fit:cover;object-position:top}
+.portrait-card .cap{font-size:20px;color:#6B4E12;padding:12px 6px 16px}
+.hero-band{margin-top:0;position:relative}
+.hero-band img{width:100%;aspect-ratio:21/7;object-fit:cover;object-position:center 40%}
+.hero-band .band-cap{position:absolute;left:24px;bottom:16px;background:rgba(11,27,46,.82);color:#fff;
+  font-size:20px;padding:8px 16px;border-radius:10px}
+.hero.shrunk{margin:18px auto;max-width:1180px;border-radius:28px;box-shadow:0 24px 60px rgba(16,38,63,.35)}
+.hero.shrunk .hero-band{display:none}
+.hero.shrunk .hero-inner{padding-top:40px}
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-band img{aspect-ratio:16/9}
+}
+/* 數字 ③ */
+.stats{background:var(--paper);border-bottom:3px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.stat{background:#fff;border:2px solid var(--line);border-radius:20px;padding:28px 20px;text-align:center}
+.stat .num{font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--teal);line-height:1.1}
+.stat .num .unit{font-size:30px;color:var(--teal)}
+.stat .lbl{font-size:21px;color:var(--ink);margin-top:8px}
+.stat .src{font-size:20px;color:var(--muted);margin-top:4px}
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr 1fr;gap:12px}.stat{padding:20px 10px}}
+.stat-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.stat-shots figure{margin:0;background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.stat-shots img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.stat-shots figcaption{font-size:20px;padding:10px 14px;color:#33475C}
+@media(max-width:820px){.stat-shots{grid-template-columns:1fr}}
+/* 學經歷 */
+.edu-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+.edu-strip figure{margin:0;background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.edu-strip img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.edu-strip figcaption{font-size:20px;padding:12px 14px;color:#33475C}
+@media(max-width:820px){.edu-strip{grid-template-columns:1fr}}
+.edu-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.edu-col{background:#fff;border:2px solid var(--line);border-top:8px solid var(--teal);border-radius:18px;padding:24px 20px}
+.edu-col:nth-child(2){border-top-color:var(--amber)}
+.edu-col:nth-child(3){border-top-color:#2E5E8C}
+.edu-col:nth-child(4){border-top-color:#C96A2B}
+.edu-col h3{margin-bottom:12px}
+.edu-col ul{margin:0;padding-left:22px}
+.edu-col li{margin-bottom:12px;font-size:21px}
+.edu-col li .y{font-weight:800;color:var(--teal-d)}
+.edu-col li .note{font-size:20px;color:var(--muted)}
+@media(max-width:1000px){.edu-cols{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.edu-cols{grid-template-columns:1fr}}
+/* 亮點 ④ */
+.hotspot-wrap{margin-top:36px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px}
+.hotspot-img{position:relative;max-width:760px;margin:0 auto}
+.hotspot-img img{width:100%;aspect-ratio:781/1042;object-fit:cover;border-radius:14px}
+.hot{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--amber);
+  color:#231600;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);
+  display:flex;align-items:center;justify-content:center;padding:0}
+.hot[aria-expanded="true"]{background:var(--teal);color:#fff}
+.hot-card{display:none;margin-top:16px;background:#FFF6E2;border:2px solid var(--amber);border-radius:14px;padding:18px 20px;font-size:21px}
+.hot-card.show{display:block}
+/* 專長 */
+.skills-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.skill{background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.skill.big{grid-row:span 2}
+.skill img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.skill.big img{aspect-ratio:16/10}
+.skill .body{padding:20px 22px}
+.skill .body h3{margin-bottom:6px}
+.skill .body p{font-size:21px;margin-bottom:8px}
+.skill .tag{display:inline-block;background:#E6F2F2;color:var(--teal-d);border-radius:999px;padding:4px 14px;font-size:20px;font-weight:700}
+@media(max-width:900px){.skills-grid{grid-template-columns:1fr 1fr}.skill.big{grid-column:span 2}}
+@media(max-width:560px){.skills-grid{grid-template-columns:1fr}.skill.big{grid-column:span 1}}
+.products{margin-top:26px}
+.products h3{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-size:21px}
+.chips li b{color:var(--teal-d)}
+.prod-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.prod-shots figure{margin:0;background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.prod-shots img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.prod-shots figcaption{font-size:20px;padding:10px 14px}
+@media(max-width:820px){.prod-shots{grid-template-columns:1fr}}
+/* 跑馬燈 ⑩ */
+.marquee{background:var(--navy);padding:26px 0;overflow:clip}
+.marquee .mq-title{color:#fff;text-align:center;font-size:22px;font-weight:700;margin-bottom:16px}
+.mq-track{display:flex;gap:0;width:max-content;animation:mq 36s linear infinite}
+.mq-track span{color:#FFE9BE;font-size:22px;font-weight:700;padding:0 26px;white-space:nowrap}
+.mq-track span i{color:var(--amber);font-style:normal;padding-right:26px}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* 生活事蹟 */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.story-grid figure{margin:0;position:sticky;top:90px}
+.story-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:2px solid var(--line)}
+.story-grid figcaption{font-size:20px;color:#33475C;padding:12px 4px}
+@media(max-width:860px){.story-grid{grid-template-columns:1fr}.story-grid figure{position:static}}
+.timeline{list-style:none;margin:0;padding:0 0 0 26px;border-left:4px solid var(--amber)}
+.timeline li{position:relative;margin-bottom:28px;padding-left:14px}
+.timeline li::before{content:"";position:absolute;left:-37px;top:8px;width:18px;height:18px;border-radius:50%;
+  background:var(--teal);border:3px solid #fff;box-shadow:0 0 0 3px var(--teal)}
+.timeline h3{margin-bottom:4px}
+.timeline p{font-size:21px}
+.quote-block{margin-top:56px;border-radius:24px;overflow:hidden;position:relative;border:2px solid var(--line)}
+.quote-block img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.quote-block .q{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:28px;background:linear-gradient(180deg,rgba(16,38,63,.55),rgba(16,38,63,.72))}
+.quote-block blockquote{margin:0;color:#fff;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.5;max-width:900px}
+.quote-block cite{color:#FFE9BE;font-size:21px;font-style:normal;margin-top:14px}
+/* 媒體牆 */
+.media-featured{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;background:#fff;border:3px solid var(--amber);
+  border-radius:22px;overflow:hidden;margin-bottom:28px}
+.media-featured img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover}
+.media-featured .body{padding:28px 26px}
+.media-featured h3{font-size:clamp(24px,3vw,30px)}
+@media(max-width:860px){.media-featured{grid-template-columns:1fr}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.filters button{font-size:21px;font-family:inherit;background:#fff;border:2px solid var(--line);border-radius:999px;
+  padding:10px 20px;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters button:hover{border-color:var(--teal)}
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:1000px){.media-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.media-grid{grid-template-columns:1fr}}
+.mcard{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.mcard .thumb{aspect-ratio:16/9;background:#E9E2D2;overflow:hidden;position:relative}
+.mcard .thumb img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.mcard .thumb img.loaded{opacity:1}
+.mcard .wordcard{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#14334F,#0E7C7B);color:#fff;font-size:24px;font-weight:800;padding:20px;text-align:center}
+.mcard .body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mcard .meta{font-size:20px;color:var(--muted)}
+.mcard .cat{display:inline-block;background:#E6F2F2;color:var(--teal-d);border-radius:999px;padding:3px 12px;font-size:20px;font-weight:700}
+.mcard h3{font-size:22px;margin:0}
+.mcard .note{font-size:20px;color:var(--red);font-weight:700}
+.mcard a.more{margin-top:auto;font-size:21px;font-weight:700}
+/* 照片牆 */
+.photo-grid{columns:3;column-gap:18px}
+@media(max-width:1000px){.photo-grid{columns:2}}
+@media(max-width:560px){.photo-grid{columns:1}}
+.pcard{break-inside:avoid;margin:0 0 18px;background:#fff;border:2px solid var(--line);border-radius:16px;
+  overflow:hidden;cursor:pointer;padding:0;font-family:inherit;text-align:left;width:100%}
+.pcard img{width:100%;height:auto;opacity:0;transition:opacity .5s}
+.pcard img.loaded{opacity:1}
+.pcard figcaption{font-size:20px;padding:12px 14px;color:#33475C}
+.pcard .pcat{display:block;font-size:20px;color:var(--teal-d);font-weight:700;margin-bottom:2px}
+/* 燈箱 */
+.lightbox{position:fixed;inset:0;background:rgba(11,27,46,.92);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(920px,94vw);max-height:72vh;object-fit:contain;border-radius:12px}
+.lightbox .lb-cap{color:#fff;font-size:21px;margin-top:14px;text-align:center;max-width:920px}
+.lightbox .lb-btns{display:flex;gap:14px;margin-top:16px}
+.lightbox button{font-size:21px;font-family:inherit;background:var(--amber);border:none;border-radius:12px;
+  padding:12px 22px;cursor:pointer;font-weight:700;color:#231600}
+/* 聯絡 */
+.contact{background:var(--navy);color:#F4EFE6}
+.contact h2{color:#fff}
+.contact .lead{color:#DCE8F2}
+.contact-band{border-radius:22px;overflow:hidden;margin-bottom:30px;border:2px solid rgba(255,255,255,.25)}
+.contact-band img{width:100%;aspect-ratio:21/8;object-fit:cover}
+.link-rows{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.link-rows li{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);border-radius:16px;padding:18px 22px}
+.link-rows .k{font-size:21px;font-weight:800;color:var(--amber)}
+.link-rows a{color:#fff;font-size:22px;word-break:break-all}
+.link-rows .d{font-size:20px;color:#B9CBD9}
+.missing{margin-top:22px;font-size:20px;color:#B9CBD9}
+/* 頁尾 */
+footer{background:var(--navy2);color:#B9CBD9;padding:44px 0 54px}
+footer .flinks{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;margin-bottom:18px}
+footer .flinks a{color:#fff;font-size:21px}
+footer p{text-align:center;font-size:20px;margin:0}
+/* 文字升起 ⑪ */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.js-anim .rise{opacity:0}
+.js-anim .rise.in{animation:rise .7s ease forwards}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .mq-track{animation:none}
+  .js-anim .rise{opacity:1}
+  .js-anim .rise.in{animation:none}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<nav aria-label="主導覽">
+  <div class="wrap">
+    <a class="brand" href="#top">曾思遠 <b>Giga</b></a>
+    <div class="links">
+      <a href="#about">學經歷</a><a href="#skills">專長</a><a href="#story">生活事蹟</a>
+      <a href="#media">媒體牆</a><a href="#photos">照片牆</a><a href="#contact">聯絡</a>
+    </div>
+  </div>
+</nav>
+
+<!-- (1) 開場主視覺 -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-grid">
+      <div>
+        <h1>曾思遠<span class="en">GIGA TSENG</span></h1>
+        <p class="tagline">把複雜的東西，做成別人用得起來的產品。</p>
+        <ul class="titles">
+          <li>旋宇科技（Nautilus AI）執行長</li>
+          <li>Giga AI Studio 主持人</li>
+          <li>學思科技創辦人</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-amber" href="https://www.gigaai.studio/index.html" target="_blank" rel="noopener">逛逛我的官網</a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/sycheng.giga" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/gigaai_studio/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <p class="hint">AI Agent 企業導入顧問・企業內訓講師・連續創業家</p>
+      </div>
+      <div class="portrait-card">
+        <img src="images/P-30.webp" alt="曾思遠 Giga 個人形象照，西裝、雙手抱胸" width="696" height="1100" fetchpriority="high">
+        <p class="cap">曾思遠 Giga｜個人形象照</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-band">
+    <img data-slot="IMG-001" src="images/IMG-001.webp" alt="AI 助手串起企業工作流程的概念插畫" width="1000" height="667" loading="lazy">
+    <span class="band-cap">AI Agent 進工作流，不是停在聊天視窗</span>
+  </div>
+</header>
+
+<!-- (2) 重點數字 -->
+<section class="stats" aria-label="重點數字">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="num"><span class="count" data-target="22">22</span><span class="unit">+</span></div><div class="lbl">場公開演講與授課</div><div class="src">官網自述：22 場以上</div></div>
+      <div class="stat"><div class="num"><span class="count" data-target="200">200</span><span class="unit">+</span></div><div class="lbl">家企業客戶（OTSO 時期）</div><div class="src">服務遍佈 10 國（2020 年報導）</div></div>
+      <div class="stat"><div class="num"><span class="count" data-target="42">42</span><span class="unit"> 小時</span></div><div class="lbl">三竹資訊 AI 內訓</div><div class="src">60 餘位 PM、7 週，專案效率提升一倍以上</div></div>
+      <div class="stat"><div class="num"><span class="count" data-target="10">10</span><span class="unit"> 份</span></div><div class="lbl">免費產業教材公開分享</div><div class="src">經營者、保險、外貿、製造等工作流教材</div></div>
+    </div>
+    <div class="stat-shots">
+      <figure><img src="images/P-05.webp" alt="曾思遠在 2026 台灣人工智慧年會分享" width="1000" height="750" loading="lazy"><figcaption>數字背後的現場：2026 台灣人工智慧年會</figcaption></figure>
+      <figure><img src="images/P-36.webp" alt="企業 AI 導入案例分享現場，曾思遠主講" width="1000" height="595" loading="lazy"><figcaption>數字背後的現場：企業 AI 導入案例分享</figcaption></figure>
+      <figure><img src="images/P-15.webp" alt="曾思遠在台灣人工智慧學校分享 AI 專案管理" width="1000" height="667" loading="lazy"><figcaption>數字背後的現場：台灣人工智慧學校</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- (3) 學經歷 -->
+<section id="about">
+  <div class="wrap">
+    <span class="kicker">學經歷</span>
+    <h2 class="rise">從交易員、創業家，到企業的 AI 嚮導</h2>
+    <p class="lead">台大機械、財金雙碩士出身，橫跨教育、金融、Web3，近 20 年都在做同一件事：把複雜的東西，做成別人用得起來的產品。</p>
+    <div class="edu-strip">
+      <figure><img src="images/P-01.webp" alt="曾思遠領取 2026 AI Award Best Speaker 獎座" width="781" height="1042" loading="lazy"><figcaption>2026 AI Award 頒獎典禮領獎</figcaption></figure>
+      <figure><img src="images/P-31.webp" alt="曾思遠在政大公企中心演講" width="1000" height="563" loading="lazy"><figcaption>政大公企中心：為什麼企業不能再等？</figcaption></figure>
+      <figure><img src="images/P-12.webp" alt="曾思遠在政大公企中心培訓年會演講" width="1000" height="563" loading="lazy"><figcaption>政大公企中心培訓年會演講現場</figcaption></figure>
+    </div>
+    <div class="edu-cols">
+      <div class="edu-col">
+        <h3>現職</h3>
+        <ul>
+          <li><span class="y">現在</span>　旋宇科技（Nautilus AI）執行長</li>
+          <li><span class="y">現在</span>　Giga AI Studio 主持人</li>
+          <li><span class="y">現在</span>　學思科技創辦人</li>
+          <li><span class="y">115 年度</span>　行政院人事行政總處精進人事業務建議獎勵評審委員 <span class="note">（聘函見照片；聘期起訖待確認）</span></li>
+        </ul>
+      </div>
+      <div class="edu-col">
+        <h3>學歷</h3>
+        <ul>
+          <li>國立台灣大學機械系學士</li>
+          <li>台大機械所與財金所雙碩士 <span class="note">（兩個碩士一起念完；就讀年份待確認）</span></li>
+          <li>台大資工所博士班 <span class="note">（研究 Search-Based AI；是否畢業待確認，請勿寫成博士）</span></li>
+        </ul>
+      </div>
+      <div class="edu-col">
+        <h3>經歷</h3>
+        <ul>
+          <li><span class="y">約 2000 年代初</span>　KGI 凱基證券債券部利率衍生性商品交易員 <span class="note">（年份為推算）</span></li>
+          <li><span class="y">2008</span>　創辦學思科技，發明「知識節點延伸學習法」</li>
+          <li><span class="y">2014</span>　與成功高中同班同學成立動見資本 <span class="note">（頭銜四種寫法，待確認）</span></li>
+          <li><span class="y">2018</span>　ThanosX 交易所平台負責人 <span class="note">（是否即其任執行長的交易所，待確認）</span></li>
+          <li><span class="y">2019</span>　黑森科技技術長 <span class="note">（境外名奧索科技 OTSO；公司名與時間有矛盾，待確認）</span></li>
+          <li><span class="y">2020</span>　世新盃人工智慧程式交易挑戰賽說明會主講</li>
+        </ul>
+      </div>
+      <div class="edu-col">
+        <h3>榮譽</h3>
+        <ul>
+          <li><span class="y">2026</span>　台灣人工智慧協會 2026 AI Award 最佳講者（Best Speaker）特優賞</li>
+          <li><span class="y">2013</span>　學思科技入選數位時代《Meet 創業之星》 <span class="note">（僅官網自述，年份未獨立核對）</span></li>
+          <li><span class="y">2022（推算）</span>　動見資本獲第 21 屆金峰獎年度十大傑出企業 <span class="note">（年份為推算，未見官方名單）</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hotspot-wrap">
+      <h3>亮點導覽：頒獎這一刻</h3>
+      <p>點一點照片上的亮點，看看這張領獎照裡的三個關鍵。</p>
+      <div class="hotspot-img">
+        <img src="images/P-01.webp" alt="曾思遠在 2026 AI Award 頒獎典禮領獎，右為曾思遠本人" width="781" height="1042" loading="lazy">
+        <button class="hot" style="left:44%;top:56%" data-hot="h1" aria-expanded="false" aria-label="亮點一：獎座">1</button>
+        <button class="hot" style="left:62%;top:44%" data-hot="h2" aria-expanded="false" aria-label="亮點二：曾思遠本人">2</button>
+        <button class="hot" style="left:76%;top:16%" data-hot="h3" aria-expanded="false" aria-label="亮點三：頒獎背板">3</button>
+      </div>
+      <div class="hot-card" id="hot-h1"><b>亮點 1｜獎座：</b>台灣人工智慧協會 2026 AI Award 最佳講者（Best Speaker）特優賞，與先知科技高季安同獲特優。</div>
+      <div class="hot-card" id="hot-h2"><b>亮點 2｜曾思遠（右）：</b>以旋宇科技（Nautilus AI）執行長身份領獎，當時正在推動 AI Agent 進企業工作流。</div>
+      <div class="hot-card" id="hot-h3"><b>亮點 3｜背板：</b>2026 AI AWARD 頒獎典禮於 Secutech 2026 舉行，同場討論《AI基本法》新局。</div>
+    </div>
+  </div>
+</section>
+
+<!-- (4) 專長 -->
+<section id="skills" style="background:var(--paper)">
+  <div class="wrap">
+    <span class="kicker">專長</span>
+    <h2 class="rise">最強的一招：讓 AI Agent 真正進工作流</h2>
+    <p class="lead">AI 輔助（個人效率）→ AI 協作（接進工作流、串知識庫）→ AI 驅動（Agent 主導關鍵流程，人負責決定）。</p>
+    <div class="skills-grid">
+      <article class="skill big">
+        <img data-slot="IMG-002" src="images/IMG-002.webp" alt="AI 助手在企業系統之間傳遞任務的概念插畫" width="1000" height="667" loading="lazy">
+        <div class="body"><span class="tag">最強專長</span>
+          <h3>AI Agent 企業導入</h3>
+          <p>從盤點流程、選試點，到接進 ERP、CRM、POS、PMS；讀資料、擬草稿，決定由人做。主張「AI Agent 要進工作流，不是停在聊天視窗」。</p>
+          <p>另提出四階段成熟度：個人效率 → 企業知識應用 → 系統串接 → AI Agent／多代理人協作。（CIO Taiwan 專訪）</p>
+        </div>
+      </article>
+      <article class="skill">
+        <img src="images/P-11.webp" alt="曾思遠進行 AI 工具與 Vibe Coding 企業內訓" width="1000" height="751" loading="lazy">
+        <div class="body"><span class="tag">Vibe Coding</span><h3>AI 產品開發</h3><p>成為 AI 架構師三步驟：定義需求 → 分配任務 → 驗收成果。Claude Code、MCP、Subagent、多 Agent 協作。</p></div>
+      </article>
+      <article class="skill">
+        <img src="images/P-56.webp" alt="Dr.Bull 選股羅盤總覽截圖" width="1000" height="570" loading="lazy">
+        <div class="body"><span class="tag">金融科技</span><h3>量化交易</h3><p>利率衍生性商品交易、AI 量化交易研究、投資 Dashboard、Dr.Bull 選股工具。</p></div>
+      </article>
+      <article class="skill">
+        <img src="images/P-20.webp" alt="曾思遠分享 DeFi 職涯" width="420" height="528" loading="lazy">
+        <div class="body"><span class="tag">Web3</span><h3>區塊鏈</h3><p>加密貨幣交易所、OTSO 場外交易系統、SoFinX 社群交易、DeFi。</p></div>
+      </article>
+      <article class="skill">
+        <img src="images/P-27.webp" alt="曾思遠創辦學思科技" width="1000" height="683" loading="lazy">
+        <div class="body"><span class="tag">教育科技</span><h3>線上學習</h3><p>知識節點延伸學習法、學思教育雲、遊戲化學習；相信教育可以實現階級翻轉。</p></div>
+      </article>
+    </div>
+    <div class="products">
+      <h3>代表產品與計畫</h3>
+      <ul class="chips">
+        <li><b>學思科技</b>　2008 創辦，台灣早期線上知識教育平台</li>
+        <li><b>動見資本</b>　AI 量化交易私募基金</li>
+        <li><b>ThanosX</b>　加密貨幣交易所</li>
+        <li><b>OTSO 奧索</b>　場外交易券商系統，服務 10 國、200+ 客戶</li>
+        <li><b>SoFinX</b>　數據交易的社群交易平台</li>
+        <li><b>Nautilus AI</b>　AI Agent 接進企業既有系統</li>
+        <li><b>DotDot 點點學院</b>　Giga 主講的 AI 學習平台</li>
+        <li><b>Dr.Bull 股牛</b>　內建 AI 助理的台股分析平台</li>
+        <li><b>PO派</b>　社群留言 AI 回覆草稿工具</li>
+        <li><b>Dot Social／Dot Agent OS</b>　一個 Agent，一個 IP</li>
+        <li><b>Domi 點點學姐</b>　AI Agent 數位員工</li>
+        <li><b>十份產業教材</b>　免費公開的工作流教材</li>
+      </ul>
+      <div class="prod-shots">
+        <figure><img src="images/P-34.webp" alt="成為 AI 架構師框架圖：定義需求、分配任務、驗收成果" width="1000" height="525" loading="lazy"><figcaption>成為 AI 架構師：定義需求、分配任務、驗收成果</figcaption></figure>
+        <figure><img src="images/P-57.webp" alt="選股羅盤大師圖書館截圖" width="1000" height="568" loading="lazy"><figcaption>選股羅盤：十六位投資大師核心理念</figcaption></figure>
+        <figure><img src="images/P-58.webp" alt="選股羅盤市場溫度計截圖" width="1000" height="570" loading="lazy"><figcaption>選股羅盤：市場溫度計</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 跑馬燈 ⑩：演講與授課單位 -->
+<div class="marquee" aria-label="演講與授課單位">
+  <p class="mq-title">曾受邀分享的單位</p>
+  <div class="mq-track" id="mqTrack"></div>
+</div>
+
+<!-- (5) 生活事蹟 -->
+<section id="story">
+  <div class="wrap">
+    <span class="kicker">生活事蹟</span>
+    <h2 class="rise">交易員的第一課，決定了他後來的路</h2>
+    <div class="story-grid">
+      <figure>
+        <img data-slot="IMG-003" src="images/IMG-003.webp" alt="年輕交易員深夜看著 K 線圖的概念插畫" width="1000" height="667" loading="lazy">
+        <figcaption>插畫：交易員的第一課——右手邊的同事一週內從大賺到倒賠，教會他風險比獲利重要。</figcaption>
+      </figure>
+      <ol class="timeline">
+        <li><h3>家教起點</h3><p>從家教經驗出發，結合教育理念與技術，開發「專利學習法」，建立全台第一個知識教育平台——學思科技。</p></li>
+        <li><h3>交易員的第一課</h3><p>剛退伍進 KGI 凱基證券債券部，右手邊同事某天一口氣賺兩千多萬，中午請全部門吃日本料理，一週後倒賠一千多萬。另一位同事年目標賺五千萬，四、五個月就達標，市場一波動後全數吐回還倒賠一千萬，一個月後離職。結論：「厲害不是永遠賺錢，是能在可控的風險之下獲利。」</p></li>
+        <li><h3>錯過 NVIDIA 四百倍</h3><p>在一場股票投資看板直播中，以自己錯過 NVIDIA 四百倍的親身故事，談認知、動手做工具、餵給 AI 什麼資料的重要性。</p></li>
+        <li><h3>同學當總經理，自己選自由</h3><p>台大財金所同學一個個當上金控總經理、上市公司副總，年薪好幾千萬，他一度懷疑自己是不是魯蛇；後來想通：他的技能讓他不必靠任何公司招牌、不必別人搭好舞台，就能做自己想做的事。他要的自由不是財富自由，是有選擇權的自由。</p></li>
+        <li><h3>七人公司</h3><p>現在經營一家七人公司，七成人力時間放在 AI 產品，只留兩三成做量化交易。量化有天花板，做 AI 產品有機會做出生態系，像 Apple 那樣。</p></li>
+        <li><h3>資產不只是錢</h3><p>錢是資產，房子是資產；知識、認知、價值觀和學位，同樣是資產。</p></li>
+        <li><h3>近 20 年同一件事</h3><p>從線上教育、金融市場、Web3，到 AI Agent，「近 20 年都在做同一件事：把複雜的東西，做成別人用得起來的產品。」</p></li>
+        <li><h3>教育翻轉</h3><p>「由衷相信教育可以實現階級翻轉。每一次演講與文章，都希望讓有心的學習者產生好的化學變化。」</p></li>
+      </ol>
+    </div>
+    <div class="quote-block">
+      <img data-slot="IMG-004" src="images/IMG-004.webp" alt="書本化作階梯、學生提著燈往上走的概念插畫" width="1000" height="667" loading="lazy">
+      <div class="q">
+        <blockquote class="rise">「AI 降低了做事情的門檻，<br>但沒有降低做好事情的門檻。」</blockquote>
+        <cite>—— 曾思遠 Giga（官網；i SEE 夢想家節目介紹引述）</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- (7) 媒體牆 -->
+<section id="media" style="background:var(--paper)">
+  <div class="wrap">
+    <span class="kicker">媒體牆</span>
+    <h2 class="rise">媒體怎麼寫他</h2>
+    <p class="lead">34 則報導與專訪，精選專訪放最上面，其餘可依類別篩選，點了看原文。</p>
+    <article class="media-featured">
+      <img src="images/T-M-04.webp" alt="CIO Taiwan 專訪主圖：旋宇科技執行長曾思遠" width="1000" height="667" loading="lazy">
+      <div class="body">
+        <span class="cat">精選專訪</span>
+        <h3>旋宇科技執行長曾思遠：重塑工作流程，提升企業 AI 成熟度</h3>
+        <p class="meta">CIO Taiwan｜2026-09-15｜2026.9 刊期</p>
+        <p>專訪談 AI Agent 企業導入四階段成熟度、AI 治理、地端／雲端取捨、AI Coding 與金融業 AI。採訪施鑫澤、文鄭宜芬。</p>
+        <a class="more" href="https://www.cio.com.tw/119892/" target="_blank" rel="noopener">看原文 →</a>
+      </div>
+    </article>
+    <div class="filters" id="mediaFilters" role="group" aria-label="媒體類別篩選"></div>
+    <div class="media-grid" id="mediaGrid"></div>
+    <noscript><p>您的瀏覽器未啟用 JavaScript，以下為媒體清單：</p><ul><li><a href="https://www.ctee.com.tw/news/20260423700450-431204">工商時報｜2026-04-23｜2026 AI Award 揭曉　產學研共議《AI基本法》新局</a></li>
+<li><a href="https://news.pchome.com.tw/science/technice/20260423/index-77690643479152338005.html">科技島｜2026-04-23｜台灣人工智慧協會 2026 AI Award 頒獎典禮 解構「AI基本法」新布局</a></li>
+<li><a href="https://news.pchome.com.tw/science/technice/20260423/index-77690643479152338005.html">PChome Online 新聞（轉載科技島）｜2026-04-23｜台灣人工智慧協會 2026 AI Award 頒獎典禮 解構「AI基本法」新布局</a></li>
+<li><a href="https://www.cio.com.tw/119892/">CIO Taiwan｜2026-09-15｜旋宇科技執行長曾思遠：重塑工作流程，提升企業 AI 成熟度</a></li>
+<li><a href="https://www.thenewslens.com/article/267870">關鍵評論網｜2026-05-21｜AI 長出雙手！表面處理產業解鎖「數位幕僚」 重塑製造競爭力</a></li>
+<li><a href="https://money.udn.com/money/story/5635/9740533?from=edn_related_storybottom">經濟日報｜2026-09-08｜表面處理公會聯手產官研 打造 AI 實戰共學</a></li>
+<li><a href="https://www.ctee.com.tw/search/%E5%8F%B0%E7%81%A3%E5%8D%80">工商時報｜2026-09-08｜表處公會推 AI 實戰課 把重複交給工具 把決策還給員工</a></li>
+<li><a href="https://www.cna.com.tw/postwrite/chi/442388">中央社訊息平台｜2026-08-26｜公務人力發展學院攜手中金院 引領公務員探索智慧治理新趨勢</a></li>
+<li><a href="https://www.fcu.edu.tw/news/2026091503/">逢甲大學｜2026-09-15｜從 Creator 到 Curator AI 賦能空間設計產業論壇逢甲大學登場</a></li>
+<li><a href="https://news.ltn.com.tw/news/society/paper/1577016">自由時報｜2023-04-12｜涉非法招攬投資業務 動見資本遭搜索</a></li>
+<li><a href="https://news.ltn.com.tw/news/society/breakingnews/4267643">自由時報（即時）｜2023-04-12｜涉非法招攬投資業務 動見資本 3 高層 10 萬至 50 萬元交保</a></li>
+<li><a href="https://www.chinatimes.com/realtimenews/20190912003864-260410">中國時報｜2019-09-12｜AI 私募基金動見資本 下一步擁抱 Fintech 潮流</a></li>
+<li><a href="https://www.shu.edu.tw/Spotlight.aspx?from=06&amp;sID=27222">世新大學｜2020-05｜世新財金系攜手動見資本！人工智慧程式交易挑戰賽正式開跑</a></li>
+<li><a href="https://meet.bnext.com.tw/articles/view/46802?">數位時代 Meet 創業小聚｜2020-08-24｜服務範圍已超過 10 國！黑森科技成為券商切入「場外交易」的最佳夥伴</a></li>
+<li><a href="https://en.ctimes.com.tw/%E5%8D%80%E5%A1%8A%E9%8F%88/%E7%89%A9%E8%81%AF%E7%B6%B2%E5%B9%B3%E5%8F%B0/%E8%8F%AF%E8%8B%93%E7%A7%91%E6%8A%80/SDChain/18072712244K.shtml">CTIMES｜2018-07-27｜華苓聯合 SDChain 舉辦區塊鏈研討會 發表物聯網平台 Connesia</a></li>
+<li><a href="https://yanguo.com.tw/training-news/2026-ai-teacher-guide">言果學習｜2026-05-22｜2026 企業 AI 講師推薦指南：10 位台灣 AI 師資專長、授課領域、適合對象一次看</a></li>
+<li><a href="https://yanguo.com.tw/training-news/training2026-summit">言果學習｜2026-01-23｜企業 AI 導入案例借鏡：看三竹資訊如何克服資安挑戰讓效率翻倍</a></li>
+<li><a href="https://builder.tw/blog/giga-tibame-ai-course/">builder.tw｜2026-09-10｜兩次同臺之後，我想推薦你這堂 Giga 老師的 AI 實作課</a></li>
+<li><a href="http://builder.tw/blog/vibe-coding-stock-compass/">builder.tw｜2026-07-08｜投資要有本事：聽 Giga 老師講判斷力，我用 Vibe Coding 打造了自己的選股羅盤</a></li>
+<li><a href="https://www.vista.tw/tags/Vibe%20Coding">vista.tw｜2026-09-03｜AI 產品開發最大的門檻不是技術，是把話講清楚</a></li>
+<li><a href="https://www.vista.tw/tags/Vibe%20Coding">vista.tw｜2026-07-15｜別只是把問題丟給 AI：從一場股票看板直播，看懂自建系統的思維</a></li>
+<li><a href="https://www.nccuemba.com.tw/article/28/1">政大 EMBA 校友會｜2026-08-21｜8/26 用 AI 打造你的股票分析與投資看板</a></li>
+<li><a href="https://www.facebook.com/reel/1348778210362377/">台灣人工智慧學校 Facebook｜2025-10-31｜台灣人工智慧學校 Facebook 影片貼文（曾思遠談 AI 轉型大未來）</a></li>
+<li><a href="https://www.facebook.com/aiacademy.tw/posts/pfbid0WT7SncSnYF9McYZ4e8M6CWq57kafjioGcqmFSL5hrFJfBureRWmPXtV8gjreBJRkl">台灣人工智慧學校 Facebook｜2025-09-17｜台灣企業 AI 轉型大未來（工作坊公告）</a></li>
+<li><a href="https://www.accupass.com/go/vibe-coding">ACCUPASS（言果學習主辦）｜2025-10-21｜AI 入門實戰：用 Vibe Coding 打造屬於你的微應用</a></li>
+<li><a href="https://luma.com/5tt6r380">Luma（台大金融研究社 NTU FC）｜約 2026-08｜NTU FC 114-2 第八次社課 AI 如何改變交易？從量化策略到實戰框架的完整解析</a></li>
+<li><a href="https://defintek.io/moodle/course/view.php?id=8">defintek.io（Web3 World）｜2023-10-16｜課程：Web3 職涯讀書會</a></li>
+<li><a href="https://podcast.app/tk-talk-chuang-tou-guan-dian-p853157?page=4">TK Talk 創投觀點（SoundOn）｜2023-09-20｜EP209｜共享投資資訊，創造多贏局面！ ft. SoFinX 共同創辦人兼策略長 Giga</a></li>
+<li><a href="https://podcast.kkbox.com/sg/channel/HadngDwaZxBKSc2-67">i SEE 夢想家（KKBOX Podcast）｜日期未標｜i SEE 夢想家單集介紹（引述 Domi 點點學姐與名言）</a></li>
+<li><a href="https://cavesconnect.cavesbooks.com.tw/event/2017-caves-roadshow-feature-speakers/">敦煌書局 Caves Connect｜2017 年活動｜講師 Featured Speakers（敦煌英語教學資源互動平台）</a></li>
+<li><a href="https://www.gigaai.studio/speeches.html">數位時代《Meet 創業之星》｜年份未確認｜學思科技模組化教材，符合使用者學習行為</a></li>
+<li><a href="https://www.gigaai.studio/speeches.html">中國時報｜年份未確認｜學思教育雲 打造全新學習環境</a></li>
+<li><a href="https://www.gigaai.studio/speeches.html">1111boss｜年份未確認｜掌握申請政府補助案的關鍵重點</a></li>
+<li><a href="https://builder.tw/blog/giga-tibame-ai-course/">外貿協會「AI 外銷實戰 2026」｜2026-07-29／08-05｜AI 外銷實戰 2026（外貿協會講座，高雄、台中場）</a></li></ul></noscript>
+    <p class="small" style="margin-top:22px;color:var(--muted)">註：M-10、M-11 為「涉嫌／偵辦中」報導，後續起訴、不起訴或判決結果未查到，絕非已定罪；是否保留由教練與本人決定。未確認的年份、頭銜，卡片內皆已標註。</p>
+  </div>
+</section>
+
+<!-- (8) 照片牆 -->
+<section id="photos">
+  <div class="wrap">
+    <span class="kicker">照片牆</span>
+    <h2 class="rise">演講、領獎、創業的身影</h2>
+    <p class="lead">37 張照片，全部確認是曾思遠本人。點開放大，可用左右鍵切換。</p>
+    <div class="filters" id="photoFilters" role="group" aria-label="照片類別篩選"></div>
+    <div class="photo-grid" id="photoGrid"></div>
+    <noscript><p>您的瀏覽器未啟用 JavaScript，以下為照片清單：</p><ul><li>P-01｜曾思遠獲得台灣人工智慧協會頒發的 2026 AI Award Best Speaker</li>
+<li>P-02｜曾思遠受邀至台灣中油演講「從對話到行動：LLM 應用、Agentic AI 與企業落地的關鍵挑戰」</li>
+<li>P-03｜曾思遠在台灣區表面處理工業同業公會分享 AI 數位幕僚在傳統產業降本增效</li>
+<li>P-05｜曾思遠在 2026 台灣人工智慧年會分享「非技術人的 AI 協作與專案管理指南」</li>
+<li>P-07｜曾思遠受邀至亞太產業經營研究會分享 AI Agent 觀念與實務</li>
+<li>P-09｜曾思遠受中央銀行邀請分享 Claude Code 導入的方法與應用</li>
+<li>P-11｜曾思遠進行 AI 工具與 Vibe Coding 企業內訓</li>
+<li>P-12｜曾思遠在政大公企中心「啟動影響力與人才新時代培訓年會」演講</li>
+<li>P-14｜曾思遠在台北富邦銀行分享「AI 職場超能力養成班」</li>
+<li>P-15｜曾思遠在台灣人工智慧學校分享 AI 專案管理</li>
+<li>P-16｜曾思遠在台大 EiMBA 演講 AI、Vibe Coding 與產品應用</li>
+<li>P-17｜曾思遠在玉山金控講 AI 專案管理最佳實踐</li>
+<li>P-19｜曾思遠在台大國企演講（AI 與大數據在量化交易）</li>
+<li>P-20｜曾思遠分享 DeFi 職涯（跨界創業之旅）</li>
+<li>P-21｜曾思遠在 AI Hub x AI Day 分享 AI 金融科技</li>
+<li>P-23｜曾思遠在親子教育論壇分享 AI 陪伴孩子學習與遊戲的新思維</li>
+<li>P-24｜曾思遠在量化金融機器學習國際研討會暨工作坊分享量化金融最新發展</li>
+<li>P-31｜曾思遠在政大公企中心演講「為什麼企業不能再等？AI 帶來的組織級轉變」（2026 年 1 月）</li>
+<li>P-36｜企業 AI 導入案例分享，AI 科技專家曾思遠</li>
+<li>P-06｜2026 台灣人工智慧年會 AI 自主與國際共創講師合影</li>
+<li>P-10｜曾思遠與台灣企銀（台灣中小企業銀行）董事長合照</li>
+<li>P-13｜政大公企中心培訓年會與會者合影</li>
+<li>P-22｜曾思遠與玉山銀行科技長張智星同台分享 AI 金融科技</li>
+<li>P-39｜「智慧治理：AI×數位應用營」與會講者，由左至右為中金院柯宗育主任、陳錦稷所長、Nautilus AI 曾思遠執行長</li>
+<li>P-53｜動見資本曾思遠創辦人親臨世新盃 AI 人工智慧投資競賽說明會</li>
+<li>P-54｜曾思遠親自造訪世新說明人工智慧投資競賽辦法</li>
+<li>P-30｜曾思遠 Giga 個人形象照（官網首頁主視覺）</li>
+<li>P-37｜點點學院講師 Giga 形象照</li>
+<li>P-33｜用 AI 放大你的創意，從想法到產品（課程主視覺，含曾思遠授課照）</li>
+<li>P-04｜行政院人事行政總處聘函，曾思遠受聘為 115 年度精進人事業務建議獎勵評審委員</li>
+<li>P-08｜亞太產業經營研究會 AI Agent 專題演講海報</li>
+<li>P-18｜曾思遠參加人工智慧學校課程 AI PM</li>
+<li>P-25｜曾思遠分享創業經歷與經驗（播客）</li>
+<li>P-26｜曾思遠分享學思科技模組化教材</li>
+<li>P-27｜曾思遠創辦學思科技</li>
+<li>P-29｜曾思遠分享申請政府補助案的關鍵重點</li>
+<li>P-32｜旋宇科技執行長曾思遠（CIO Taiwan 專訪主圖）</li></ul></noscript>
+  </div>
+</section>
+
+<!-- (9) 聯絡與連結 -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="kicker">聯絡與連結</span>
+    <h2 class="rise">找到 Giga</h2>
+    <p class="lead">官網、社群與專欄都在這裡。沒列出來的，是公開資料未找到、不是漏掉。</p>
+    <div class="contact-band">
+      <img data-slot="IMG-005" src="images/IMG-005.webp" alt="一群人被發光的連線串起來的概念插畫" width="1000" height="667" loading="lazy">
+    </div>
+    <ul class="link-rows">
+      <li><div class="k">官網</div><a href="https://www.gigaai.studio/index.html" target="_blank" rel="noopener">https://www.gigaai.studio</a><div class="d">首頁、關於、演講、課程、工具、文章區都在官網上。</div></li>
+      <li><div class="k">台大資工個人頁</div><a href="https://www.csie.ntu.edu.tw/~d95015/" target="_blank" rel="noopener">https://www.csie.ntu.edu.tw/~d95015/</a><div class="d">學經歷、演講、創業經歷齊全的個人簡介頁。</div></li>
+      <li><div class="k">Facebook（個人）</div><a href="https://www.facebook.com/sycheng.giga" target="_blank" rel="noopener">https://www.facebook.com/sycheng.giga</a><div class="d">帳號名 Giga Tseng，專業帳號，6,296 位追蹤者。</div></li>
+      <li><div class="k">Instagram</div><a href="https://www.instagram.com/gigaai_studio/" target="_blank" rel="noopener">https://www.instagram.com/gigaai_studio/</a><div class="d">帳號名 Giga｜AI Product Builder，創作者帳號。</div></li>
+      <li><div class="k">部落格／專欄</div><a href="https://www.gigaai.studio/articles/claude-code-five-layers.html" target="_blank" rel="noopener">官網文章區（gigaai.studio/articles/）</a><div class="d">個人官網文章區即其專欄；無獨立部落格網域。</div></li>
+      <li><div class="k">LINE</div><a href="https://www.gigaai.studio/index.html" target="_blank" rel="noopener">官網首頁「加 LINE 好友」按鈕</a><div class="d">官網首頁設有 lin.ee 加好友連結，完整網址未公開取得，請至官網點選。</div></li>
+      <li><div class="k">Podcast（來賓，非本人頻道）</div><a href="https://podcast.kkbox.com/sg/channel/HadngDwaZxBKSc2-67" target="_blank" rel="noopener">i SEE 夢想家（KKBOX 節目頻道頁）</a><div class="d">本人無自有 Podcast 頻道；曾為 TK Talk 創投觀點 EP209、i SEE 夢想家來賓。</div></li>
+      <li><div class="k">點點學院客服信箱</div><a href="mailto:team@dotdot.school">team@dotdot.school</a><div class="d">學院聯繫信箱，非本人私人信箱；個人 Email 未公開。</div></li>
+    </ul>
+    <p class="missing">未列出：Threads、YouTube 個人頻道、Podcast 自有頻道、LinkedIn、個人 Email——公開資料未找到，不硬湊。</p>
+  </div>
+</section>
+
+<!-- (10) 固定頁尾 -->
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="https://www.tava-ai.com/" target="_blank" rel="noopener">本網頁由 TAVA AI 製作</a>
+      <a href="https://www.bymyway.com/" target="_blank" rel="noopener">出品人 大樹教練</a>
+      <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">友善連結 榮樹下</a>
+      <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a>
+    </div>
+    <p>曾思遠 Giga 個人品牌網頁｜資料來源：官網 gigaai.studio、新聞報導與公開社群（研究日期 2026-11-16）｜未確認處皆已標註，請以本人確認為準</p>
+  </div>
+</footer>
+
+<!-- 燈箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片放大">
+  <img id="lbImg" src="" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+  <div class="lb-btns">
+    <button type="button" id="lbPrev">← 上一張</button>
+    <button type="button" id="lbNext">下一張 →</button>
+    <button type="button" id="lbClose">關閉 ✕</button>
+  </div>
+</div>
+
+<script>
+/* ⑥ 內容和版面分開：資料放資料物件，畫面由資料渲染 */
+var MEDIA_DATA = [{"id": "M-01", "media": "工商時報", "date": "2026-04-23", "title": "2026 AI Award 揭曉　產學研共議《AI基本法》新局", "cat": "獎項", "url": "https://www.ctee.com.tw/news/20260423700450-431204", "thumb": "images/T-M-01.webp", "note": ""}, {"id": "M-02", "media": "科技島", "date": "2026-04-23", "title": "台灣人工智慧協會 2026 AI Award 頒獎典禮 解構「AI基本法」新布局", "cat": "獎項", "url": "https://news.pchome.com.tw/science/technice/20260423/index-77690643479152338005.html", "thumb": "images/T-M-02.webp", "note": "原文直接連結未取得，連結為同題材轉載"}, {"id": "M-03", "media": "PChome Online 新聞（轉載科技島）", "date": "2026-04-23", "title": "台灣人工智慧協會 2026 AI Award 頒獎典禮 解構「AI基本法」新布局", "cat": "獎項", "url": "https://news.pchome.com.tw/science/technice/20260423/index-77690643479152338005.html", "thumb": "images/T-M-03.webp", "note": ""}, {"id": "M-04", "media": "CIO Taiwan", "date": "2026-09-15", "title": "旋宇科技執行長曾思遠：重塑工作流程，提升企業 AI 成熟度", "cat": "專訪", "url": "https://www.cio.com.tw/119892/", "thumb": "images/T-M-04.webp", "note": ""}, {"id": "M-05", "media": "關鍵評論網", "date": "2026-05-21", "title": "AI 長出雙手！表面處理產業解鎖「數位幕僚」 重塑製造競爭力", "cat": "產業演講", "url": "https://www.thenewslens.com/article/267870", "thumb": "images/T-M-05.webp", "note": ""}, {"id": "M-06", "media": "經濟日報", "date": "2026-09-08", "title": "表面處理公會聯手產官研 打造 AI 實戰共學", "cat": "產業演講", "url": "https://money.udn.com/money/story/5635/9740533?from=edn_related_storybottom", "thumb": "images/T-M-06.webp", "note": ""}, {"id": "M-07", "media": "工商時報", "date": "2026-09-08", "title": "表處公會推 AI 實戰課 把重複交給工具 把決策還給員工", "cat": "產業演講", "url": "https://www.ctee.com.tw/search/%E5%8F%B0%E7%81%A3%E5%8D%80", "thumb": "images/T-M-07.webp", "note": "僅見站內搜尋結果頁，獨立文章連結未取得"}, {"id": "M-08", "media": "中央社訊息平台", "date": "2026-08-26", "title": "公務人力發展學院攜手中金院 引領公務員探索智慧治理新趨勢", "cat": "產業演講", "url": "https://www.cna.com.tw/postwrite/chi/442388", "thumb": "images/P-39.webp", "note": ""}, {"id": "M-09", "media": "逢甲大學", "date": "2026-09-15", "title": "從 Creator 到 Curator AI 賦能空間設計產業論壇逢甲大學登場", "cat": "產業演講", "url": "https://www.fcu.edu.tw/news/2026091503/", "thumb": "images/T-M-09.webp", "note": ""}, {"id": "M-10", "media": "自由時報", "date": "2023-04-12", "title": "涉非法招攬投資業務 動見資本遭搜索", "cat": "社會新聞（偵辦中）", "url": "https://news.ltn.com.tw/news/society/paper/1577016", "thumb": "images/T-M-10.webp", "note": "涉嫌／偵辦中，後續結果未查到"}, {"id": "M-11", "media": "自由時報（即時）", "date": "2023-04-12", "title": "涉非法招攬投資業務 動見資本 3 高層 10 萬至 50 萬元交保", "cat": "社會新聞（偵辦中）", "url": "https://news.ltn.com.tw/news/society/breakingnews/4267643", "thumb": "images/T-M-11.webp", "note": "涉嫌／偵辦中，後續結果未查到"}, {"id": "M-12", "media": "中國時報", "date": "2019-09-12", "title": "AI 私募基金動見資本 下一步擁抱 Fintech 潮流", "cat": "創業金融", "url": "https://www.chinatimes.com/realtimenews/20190912003864-260410", "thumb": "images/T-M-12.webp", "note": ""}, {"id": "M-13", "media": "世新大學", "date": "2020-05", "title": "世新財金系攜手動見資本！人工智慧程式交易挑戰賽正式開跑", "cat": "教育課程", "url": "https://www.shu.edu.tw/Spotlight.aspx?from=06&sID=27222", "thumb": "images/P-53.webp", "note": ""}, {"id": "M-14", "media": "數位時代 Meet 創業小聚", "date": "2020-08-24", "title": "服務範圍已超過 10 國！黑森科技成為券商切入「場外交易」的最佳夥伴", "cat": "創業金融", "url": "https://meet.bnext.com.tw/articles/view/46802?", "thumb": "images/P-22.webp", "note": ""}, {"id": "M-15", "media": "CTIMES", "date": "2018-07-27", "title": "華苓聯合 SDChain 舉辦區塊鏈研討會 發表物聯網平台 Connesia", "cat": "創業金融", "url": "https://en.ctimes.com.tw/%E5%8D%80%E5%A1%8A%E9%8F%88/%E7%89%A9%E8%81%AF%E7%B6%B2%E5%B9%B3%E5%8F%B0/%E8%8F%AF%E8%8B%93%E7%A7%91%E6%8A%80/SDChain/18072712244K.shtml", "thumb": "images/P-20.webp", "note": "原文無可用主圖，以相關真實照片代替"}, {"id": "M-16", "media": "言果學習", "date": "2026-05-22", "title": "2026 企業 AI 講師推薦指南：10 位台灣 AI 師資專長、授課領域、適合對象一次看", "cat": "教育課程", "url": "https://yanguo.com.tw/training-news/2026-ai-teacher-guide", "thumb": "images/T-M-16.webp", "note": ""}, {"id": "M-17", "media": "言果學習", "date": "2026-01-23", "title": "企業 AI 導入案例借鏡：看三竹資訊如何克服資安挑戰讓效率翻倍", "cat": "教育課程", "url": "https://yanguo.com.tw/training-news/training2026-summit", "thumb": "images/T-M-17.webp", "note": ""}, {"id": "M-18", "media": "builder.tw", "date": "2026-09-10", "title": "兩次同臺之後，我想推薦你這堂 Giga 老師的 AI 實作課", "cat": "教育課程", "url": "https://builder.tw/blog/giga-tibame-ai-course/", "thumb": "images/P-33.webp", "note": ""}, {"id": "M-19", "media": "builder.tw", "date": "2026-07-08", "title": "投資要有本事：聽 Giga 老師講判斷力，我用 Vibe Coding 打造了自己的選股羅盤", "cat": "播客專欄", "url": "http://builder.tw/blog/vibe-coding-stock-compass/", "thumb": "images/T-M-19.webp", "note": ""}, {"id": "M-20", "media": "vista.tw", "date": "2026-09-03", "title": "AI 產品開發最大的門檻不是技術，是把話講清楚", "cat": "播客專欄", "url": "https://www.vista.tw/tags/Vibe%20Coding", "thumb": "images/P-11.webp", "note": "單篇直接連結未取得，連結為標籤索引頁"}, {"id": "M-21", "media": "vista.tw", "date": "2026-07-15", "title": "別只是把問題丟給 AI：從一場股票看板直播，看懂自建系統的思維", "cat": "播客專欄", "url": "https://www.vista.tw/tags/Vibe%20Coding", "thumb": "images/P-56.webp", "note": "單篇直接連結未取得，連結為標籤索引頁"}, {"id": "M-22", "media": "政大 EMBA 校友會", "date": "2026-08-21", "title": "8/26 用 AI 打造你的股票分析與投資看板", "cat": "教育課程", "url": "https://www.nccuemba.com.tw/article/28/1", "thumb": "images/T-M-22.webp", "note": ""}, {"id": "M-23", "media": "台灣人工智慧學校 Facebook", "date": "2025-10-31", "title": "台灣人工智慧學校 Facebook 影片貼文（曾思遠談 AI 轉型大未來）", "cat": "產業演講", "url": "https://www.facebook.com/reel/1348778210362377/", "thumb": "images/P-15.webp", "note": ""}, {"id": "M-24", "media": "台灣人工智慧學校 Facebook", "date": "2025-09-17", "title": "台灣企業 AI 轉型大未來（工作坊公告）", "cat": "產業演講", "url": "https://www.facebook.com/aiacademy.tw/posts/pfbid0WT7SncSnYF9McYZ4e8M6CWq57kafjioGcqmFSL5hrFJfBureRWmPXtV8gjreBJRkl", "thumb": "images/P-18.webp", "note": ""}, {"id": "M-25", "media": "ACCUPASS（言果學習主辦）", "date": "2025-10-21", "title": "AI 入門實戰：用 Vibe Coding 打造屬於你的微應用", "cat": "教育課程", "url": "https://www.accupass.com/go/vibe-coding", "thumb": "images/T-M-25.webp", "note": ""}, {"id": "M-26", "media": "Luma（台大金融研究社 NTU FC）", "date": "約 2026-08", "title": "NTU FC 114-2 第八次社課 AI 如何改變交易？從量化策略到實戰框架的完整解析", "cat": "教育課程", "url": "https://luma.com/5tt6r380", "thumb": "images/T-M-26.webp", "note": "日期未標，約 2026 年 8 月"}, {"id": "M-27", "media": "defintek.io（Web3 World）", "date": "2023-10-16", "title": "課程：Web3 職涯讀書會", "cat": "創業金融", "url": "https://defintek.io/moodle/course/view.php?id=8", "thumb": "", "note": "原文無可用主圖，以字卡呈現"}, {"id": "M-28", "media": "TK Talk 創投觀點（SoundOn）", "date": "2023-09-20", "title": "EP209｜共享投資資訊，創造多贏局面！ ft. SoFinX 共同創辦人兼策略長 Giga", "cat": "播客專欄", "url": "https://podcast.app/tk-talk-chuang-tou-guan-dian-p853157?page=4", "thumb": "images/T-M-28.webp", "note": "單集連結未取得，連結為節目列表頁"}, {"id": "M-29", "media": "i SEE 夢想家（KKBOX Podcast）", "date": "日期未標", "title": "i SEE 夢想家單集介紹（引述 Domi 點點學姐與名言）", "cat": "播客專欄", "url": "https://podcast.kkbox.com/sg/channel/HadngDwaZxBKSc2-67", "thumb": "images/T-M-29.webp", "note": "集數與播出日期未標，連結為節目頻道頁"}, {"id": "M-30", "media": "敦煌書局 Caves Connect", "date": "2017 年活動", "title": "講師 Featured Speakers（敦煌英語教學資源互動平台）", "cat": "教育課程", "url": "https://cavesconnect.cavesbooks.com.tw/event/2017-caves-roadshow-feature-speakers/", "thumb": "images/P-27.webp", "note": "頁面未標確切日期"}, {"id": "M-31", "media": "數位時代《Meet 創業之星》", "date": "年份未確認", "title": "學思科技模組化教材，符合使用者學習行為", "cat": "創業金融", "url": "https://www.gigaai.studio/speeches.html", "thumb": "images/P-26.webp", "note": "官網稱 2013 年入選，原文直接連結未取得"}, {"id": "M-32", "media": "中國時報", "date": "年份未確認", "title": "學思教育雲 打造全新學習環境", "cat": "創業金融", "url": "https://www.gigaai.studio/speeches.html", "thumb": "images/P-27.webp", "note": "原文直接連結未取得"}, {"id": "M-33", "media": "1111boss", "date": "年份未確認", "title": "掌握申請政府補助案的關鍵重點", "cat": "教育課程", "url": "https://www.gigaai.studio/speeches.html", "thumb": "images/P-29.webp", "note": "原文直接連結未取得"}, {"id": "M-34", "media": "外貿協會「AI 外銷實戰 2026」", "date": "2026-07-29／08-05", "title": "AI 外銷實戰 2026（外貿協會講座，高雄、台中場）", "cat": "產業演講", "url": "https://builder.tw/blog/giga-tibame-ai-course/", "thumb": "images/P-31.webp", "note": "貿協官方公告原文未找到，僅有轉述"}];
+var PHOTO_DATA = [{"id": "P-01", "cat": "演講授課", "caption": "曾思遠獲得台灣人工智慧協會頒發的 2026 AI Award Best Speaker", "file": "images/P-01.webp", "w": 750, "h": 1000}, {"id": "P-02", "cat": "演講授課", "caption": "曾思遠受邀至台灣中油演講「從對話到行動：LLM 應用、Agentic AI 與企業落地的關鍵挑戰」", "file": "images/P-02.webp", "w": 1000, "h": 750}, {"id": "P-03", "cat": "演講授課", "caption": "曾思遠在台灣區表面處理工業同業公會分享 AI 數位幕僚在傳統產業降本增效", "file": "images/P-03.webp", "w": 1000, "h": 698}, {"id": "P-05", "cat": "演講授課", "caption": "曾思遠在 2026 台灣人工智慧年會分享「非技術人的 AI 協作與專案管理指南」", "file": "images/P-05.webp", "w": 1000, "h": 750}, {"id": "P-07", "cat": "演講授課", "caption": "曾思遠受邀至亞太產業經營研究會分享 AI Agent 觀念與實務", "file": "images/P-07.webp", "w": 1000, "h": 834}, {"id": "P-09", "cat": "演講授課", "caption": "曾思遠受中央銀行邀請分享 Claude Code 導入的方法與應用", "file": "images/P-09.webp", "w": 750, "h": 1000}, {"id": "P-11", "cat": "演講授課", "caption": "曾思遠進行 AI 工具與 Vibe Coding 企業內訓", "file": "images/P-11.webp", "w": 1000, "h": 750}, {"id": "P-12", "cat": "演講授課", "caption": "曾思遠在政大公企中心「啟動影響力與人才新時代培訓年會」演講", "file": "images/P-12.webp", "w": 1000, "h": 563}, {"id": "P-14", "cat": "演講授課", "caption": "曾思遠在台北富邦銀行分享「AI 職場超能力養成班」", "file": "images/P-14.webp", "w": 1000, "h": 830}, {"id": "P-15", "cat": "演講授課", "caption": "曾思遠在台灣人工智慧學校分享 AI 專案管理", "file": "images/P-15.webp", "w": 1000, "h": 667}, {"id": "P-16", "cat": "演講授課", "caption": "曾思遠在台大 EiMBA 演講 AI、Vibe Coding 與產品應用", "file": "images/P-16.webp", "w": 1000, "h": 750}, {"id": "P-17", "cat": "演講授課", "caption": "曾思遠在玉山金控講 AI 專案管理最佳實踐", "file": "images/P-17.webp", "w": 562, "h": 1000}, {"id": "P-19", "cat": "演講授課", "caption": "曾思遠在台大國企演講（AI 與大數據在量化交易）", "file": "images/P-19.webp", "w": 1000, "h": 645}, {"id": "P-20", "cat": "演講授課", "caption": "曾思遠分享 DeFi 職涯（跨界創業之旅）", "file": "images/P-20.webp", "w": 420, "h": 528}, {"id": "P-21", "cat": "演講授課", "caption": "曾思遠在 AI Hub x AI Day 分享 AI 金融科技", "file": "images/P-21.webp", "w": 1000, "h": 408}, {"id": "P-23", "cat": "演講授課", "caption": "曾思遠在親子教育論壇分享 AI 陪伴孩子學習與遊戲的新思維", "file": "images/P-23.webp", "w": 1000, "h": 983}, {"id": "P-24", "cat": "演講授課", "caption": "曾思遠在量化金融機器學習國際研討會暨工作坊分享量化金融最新發展", "file": "images/P-24.webp", "w": 1000, "h": 465}, {"id": "P-31", "cat": "演講授課", "caption": "曾思遠在政大公企中心演講「為什麼企業不能再等？AI 帶來的組織級轉變」（2026 年 1 月）", "file": "images/P-31.webp", "w": 1000, "h": 563}, {"id": "P-36", "cat": "演講授課", "caption": "企業 AI 導入案例分享，AI 科技專家曾思遠", "file": "images/P-36.webp", "w": 1000, "h": 595}, {"id": "P-06", "cat": "頒獎合影", "caption": "2026 台灣人工智慧年會 AI 自主與國際共創講師合影", "file": "images/P-06.webp", "w": 1000, "h": 750}, {"id": "P-10", "cat": "頒獎合影", "caption": "曾思遠與台灣企銀（台灣中小企業銀行）董事長合照", "file": "images/P-10.webp", "w": 1000, "h": 750}, {"id": "P-13", "cat": "頒獎合影", "caption": "政大公企中心培訓年會與會者合影", "file": "images/P-13.webp", "w": 1000, "h": 667}, {"id": "P-22", "cat": "頒獎合影", "caption": "曾思遠與玉山銀行科技長張智星同台分享 AI 金融科技", "file": "images/P-22.webp", "w": 1000, "h": 659}, {"id": "P-39", "cat": "頒獎合影", "caption": "「智慧治理：AI×數位應用營」與會講者，由左至右為中金院柯宗育主任、陳錦稷所長、Nautilus AI 曾思遠執行長", "file": "images/P-39.webp", "w": 800, "h": 533}, {"id": "P-53", "cat": "頒獎合影", "caption": "動見資本曾思遠創辦人親臨世新盃 AI 人工智慧投資競賽說明會", "file": "images/P-53.webp", "w": 600, "h": 400}, {"id": "P-54", "cat": "頒獎合影", "caption": "曾思遠親自造訪世新說明人工智慧投資競賽辦法", "file": "images/P-54.webp", "w": 600, "h": 400}, {"id": "P-30", "cat": "個人形象", "caption": "曾思遠 Giga 個人形象照（官網首頁主視覺）", "file": "images/P-30.webp", "w": 633, "h": 1000}, {"id": "P-37", "cat": "個人形象", "caption": "點點學院講師 Giga 形象照", "file": "images/P-37.webp", "w": 848, "h": 1000}, {"id": "P-33", "cat": "個人形象", "caption": "用 AI 放大你的創意，從想法到產品（課程主視覺，含曾思遠授課照）", "file": "images/P-33.webp", "w": 1000, "h": 563}, {"id": "P-04", "cat": "創業歷程", "caption": "行政院人事行政總處聘函，曾思遠受聘為 115 年度精進人事業務建議獎勵評審委員", "file": "images/P-04.webp", "w": 804, "h": 819}, {"id": "P-08", "cat": "創業歷程", "caption": "亞太產業經營研究會 AI Agent 專題演講海報", "file": "images/P-08.webp", "w": 1000, "h": 694}, {"id": "P-18", "cat": "創業歷程", "caption": "曾思遠參加人工智慧學校課程 AI PM", "file": "images/P-18.webp", "w": 1000, "h": 750}, {"id": "P-25", "cat": "創業歷程", "caption": "曾思遠分享創業經歷與經驗（播客）", "file": "images/P-25.webp", "w": 424, "h": 632}, {"id": "P-26", "cat": "創業歷程", "caption": "曾思遠分享學思科技模組化教材", "file": "images/P-26.webp", "w": 1000, "h": 488}, {"id": "P-27", "cat": "創業歷程", "caption": "曾思遠創辦學思科技", "file": "images/P-27.webp", "w": 1000, "h": 684}, {"id": "P-29", "cat": "創業歷程", "caption": "曾思遠分享申請政府補助案的關鍵重點", "file": "images/P-29.webp", "w": 878, "h": 954}, {"id": "P-32", "cat": "創業歷程", "caption": "旋宇科技執行長曾思遠（CIO Taiwan 專訪主圖）", "file": "images/P-32.webp", "w": 200, "h": 300}];
+var UNITS = ["台灣中油","中央銀行","台灣中小企業銀行","台北富邦銀行","玉山金控","台大 EiMBA","政大公企中心","台灣人工智慧學校","行政院人事行政總處","台灣區表面處理工業同業公會","亞太產業經營研究會","台灣人工智慧協會","逢甲大學","世新大學","緯育 TibaMe","點點學院","外貿協會","公務人力發展學院"];
+
+document.documentElement.classList.add('js-anim');
+
+/* ⑩ 跑馬燈：單位牆 */
+(function(){
+  var t = document.getElementById('mqTrack');
+  var html = '';
+  for (var r = 0; r < 2; r++) {
+    UNITS.forEach(function(u){ html += '<span><i>◆</i>' + u + '</span>'; });
+  }
+  t.innerHTML = html;
+})();
+
+/* ⑪ 文字升起 */
+(function(){
+  var els = document.querySelectorAll('.rise');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold: 0.15});
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+/* ③ 數字跳動（無 JS 時數字已是終值） */
+(function(){
+  var nums = document.querySelectorAll('.count');
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target, target = parseInt(el.getAttribute('data-target'), 10), t0 = null;
+      io.unobserve(el);
+      function step(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold: 0.5});
+  nums.forEach(function(n){ io.observe(n); });
+})();
+
+/* ⑧ 捲動縮框開場 */
+(function(){
+  var hero = document.querySelector('.hero');
+  function onScroll(){ hero.classList.toggle('shrunk', window.scrollY > 60); }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+})();
+
+/* ④ 亮點＋雷射說明卡 */
+document.querySelectorAll('.hot').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var id = 'hot-' + btn.getAttribute('data-hot');
+    var card = document.getElementById(id);
+    var open = card.classList.contains('show');
+    document.querySelectorAll('.hot-card').forEach(function(c){ c.classList.remove('show'); });
+    document.querySelectorAll('.hot').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+    if (!open) { card.classList.add('show'); btn.setAttribute('aria-expanded','true'); }
+  });
+});
+
+/* ⑯ 篩選記在網址 */
+function readHash(){
+  var h = {};
+  (location.hash || '').replace(/^#/, '').split('&').forEach(function(p){
+    var kv = p.split('='); if (kv[0]) h[kv[0]] = decodeURIComponent(kv[1] || '');
+  });
+  return h;
+}
+function writeHash(h){
+  var parts = [];
+  if (h.m) parts.push('m=' + encodeURIComponent(h.m));
+  if (h.p) parts.push('p=' + encodeURIComponent(h.p));
+  history.replaceState(null, '', parts.length ? '#' + parts.join('&') : location.pathname + location.search);
+}
+var hashState = readHash();
+var mediaFilter = hashState.m || '全部';
+var photoFilter = hashState.p || '全部';
+
+/* 媒體牆渲染 */
+function renderMedia(){
+  var grid = document.getElementById('mediaGrid');
+  if (!Array.isArray(MEDIA_DATA) || !MEDIA_DATA.length) {
+    grid.innerHTML = '<p>媒體資料載入失敗，請直接參考各媒體原文連結。</p>';
+    return;
+  }
+  var items = MEDIA_DATA.filter(function(m){ return mediaFilter === '全部' || m.cat === mediaFilter; });
+  grid.innerHTML = items.map(function(m){
+    var thumb = m.thumb
+      ? '<img src="' + m.thumb + '" alt="' + m.media + '：' + m.title.replace(/"/g, '') + '" loading="lazy" onload="this.classList.add(\'loaded\')">'
+      : '<div class="wordcard">' + m.media + '<br>' + m.title + '</div>';
+    var note = m.note ? '<p class="note">※ ' + m.note + '</p>' : '';
+    return '<article class="mcard"><div class="thumb">' + thumb + '</div><div class="body">'
+      + '<div><span class="cat">' + m.cat + '</span></div>'
+      + '<p class="meta">' + m.media + '｜' + m.date + '</p>'
+      + '<h3>' + m.title + '</h3>' + note
+      + '<a class="more" href="' + m.url + '" target="_blank" rel="noopener">看原文 →</a></div></article>';
+  }).join('');
+  var cats = ['全部'];
+  MEDIA_DATA.forEach(function(m){ if (cats.indexOf(m.cat) < 0) cats.push(m.cat); });
+  document.getElementById('mediaFilters').innerHTML = cats.map(function(c){
+    return '<button type="button" data-f="' + c + '" aria-pressed="' + (c === mediaFilter) + '">' + c + '</button>';
+  }).join('');
+  document.querySelectorAll('#mediaFilters button').forEach(function(b){
+    b.addEventListener('click', function(){
+      mediaFilter = b.getAttribute('data-f');
+      hashState.m = mediaFilter === '全部' ? '' : mediaFilter;
+      writeHash(hashState); renderMedia();
+    });
+  });
+}
+
+/* 照片牆渲染 */
+var currentPhotos = [];
+function renderPhotos(){
+  var grid = document.getElementById('photoGrid');
+  if (!Array.isArray(PHOTO_DATA) || !PHOTO_DATA.length) {
+    grid.innerHTML = '<p>照片資料載入失敗。</p>';
+    return;
+  }
+  currentPhotos = PHOTO_DATA.filter(function(p){ return photoFilter === '全部' || p.cat === photoFilter; });
+  grid.innerHTML = currentPhotos.map(function(p, i){
+    return '<figure class="pcard" data-i="' + i + '" tabindex="0" role="button" aria-label="放大照片：' + p.caption.replace(/"/g, '') + '">'
+      + '<img src="' + p.file + '" width="' + p.w + '" height="' + p.h + '" alt="' + p.caption.replace(/"/g, '') + '" loading="lazy" onload="this.classList.add(\'loaded\')">'
+      + '<figcaption><span class="pcat">' + p.cat + '</span>' + p.caption + '</figcaption></figure>';
+  }).join('');
+  var cats = ['全部'];
+  PHOTO_DATA.forEach(function(p){ if (cats.indexOf(p.cat) < 0) cats.push(p.cat); });
+  document.getElementById('photoFilters').innerHTML = cats.map(function(c){
+    return '<button type="button" data-f="' + c + '" aria-pressed="' + (c === photoFilter) + '">' + c + '</button>';
+  }).join('');
+  document.querySelectorAll('#photoFilters button').forEach(function(b){
+    b.addEventListener('click', function(){
+      photoFilter = b.getAttribute('data-f');
+      hashState.p = photoFilter === '全部' ? '' : photoFilter;
+      writeHash(hashState); renderPhotos();
+    });
+  });
+  grid.querySelectorAll('.pcard').forEach(function(card){
+    card.addEventListener('click', function(){ openLb(parseInt(card.getAttribute('data-i'), 10)); });
+    card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(parseInt(card.getAttribute('data-i'), 10)); } });
+  });
+}
+
+renderMedia();
+renderPhotos();
+
+/* 燈箱 */
+var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'),
+    lbCap = document.getElementById('lbCap'), lbIndex = 0;
+function openLb(i){
+  lbIndex = i;
+  var p = currentPhotos[lbIndex];
+  lbImg.src = p.file; lbImg.alt = p.caption;
+  lbCap.textContent = (lbIndex + 1) + ' / ' + currentPhotos.length + '　' + p.caption;
+  lb.classList.add('open');
+}
+function lbStep(d){ lbIndex = (lbIndex + d + currentPhotos.length) % currentPhotos.length; openLb(lbIndex); }
+document.getElementById('lbPrev').addEventListener('click', function(){ lbStep(-1); });
+document.getElementById('lbNext').addEventListener('click', function(){ lbStep(1); });
+document.getElementById('lbClose').addEventListener('click', function(){ lb.classList.remove('open'); });
+lb.addEventListener('click', function(e){ if (e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', function(e){
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lb.classList.remove('open');
+  if (e.key === 'ArrowLeft') lbStep(-1);
+  if (e.key === 'ArrowRight') lbStep(1);
+});
+
+/* ⑭ 圖片淡入：已載入快取圖也補 class */
+document.querySelectorAll('img').forEach(function(im){
+  if (im.complete && im.naturalWidth) im.classList.add('loaded');
+});
+</script>
+</body>
+</html>
